@@ -1,6 +1,6 @@
 {
-  "name": "dsh-download-router-go",
-  "version": "0.2.0",
+  "name": "@xinhailaopo/dsh-dl-router-go",
+  "version": "0.2.2",
   "description": "DSH plugin: 下载选路与切片加速 —— 下载前先并发实测各渠道（GitHub 官方 / 国内镜像 / 中转 / 本机代理口）真实速度，给出排名与分段方案；顺带把 npm/pip/git 的镜像源与超时一次性给对。",
   "type": "module",
   "main": "src/index.js",
@@ -40,7 +40,7 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.7 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0"
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.1 <0.1.0 || >=0.1.5-rc.1 <0.2.0-0 || >=0.2.0-rc.1 <0.2.1-0 || >=0.2.1-rc.1 <0.2.2-0 || >=0.2.2-rc.1 <0.2.3-0 || >=0.2.3-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-tools": {
@@ -50,9 +50,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/xinhailaopo/dsh-download-router-go.git"
+    "url": "git+https://github.com/xinhailaopo/dsh-dl-router-go.git"
   },
-  "homepage": "https://github.com/xinhailaopo/dsh-download-router-go#readme",
+  "homepage": "https://github.com/xinhailaopo/dsh-dl-router-go#readme",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -64,5 +64,9 @@
         "@deepseek-ai/dsh-client-locale"
       ]
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

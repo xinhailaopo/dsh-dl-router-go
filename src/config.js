@@ -283,7 +283,7 @@ export function setSettings(settings) {
  * 从 Cordis 传来的 config 归一化并设为生效值，同时叠加设置页写过的用户覆盖。
  *
  * 为什么还要叠文件：真宿主上 `configEditor.edit()` 对"由 patch 插入的条目"会抛
- * `Configuration for "dsh-download-router-go" is overridden by a home patch or
+ * `Configuration for "dsh-dl-router-go" is overridden by a home patch or
  * command-line overlay`（实测），设置页的保存就永远失败。文件这条路没有这层限制，
  * 也不再要求宿主版本有 configEditor。
  */
@@ -443,7 +443,7 @@ export function bindConfigEditor(ctx) {
       editorCtx = cctx;
     });
   } catch (error) {
-    try { ctx?.logger?.warn?.(`[dsh-download-router-go] configEditor 未接入：${describeError(error)}`); } catch {}
+    try { ctx?.logger?.warn?.(`[dsh-dl-router-go] configEditor 未接入：${describeError(error)}`); } catch {}
   }
   return () => { editorRef = null; editorCtx = null; ownEntry = null; };
 }

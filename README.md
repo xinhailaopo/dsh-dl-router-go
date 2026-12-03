@@ -1,4 +1,4 @@
-# dsh-download-router-go
+# dsh-dl-router-go
 
 DSH 的下载插件。下载之前先实测「哪条路最快」，然后**切成多段并发去拿**——不是猜，也不是一条连接硬等。
 
@@ -112,11 +112,11 @@ kind="github" target="owner/repo@v1.0.0/file.zip"
 
 ## 安装
 
-在插件市场里装：**设置 → 插件 → 插件市场 → 搜索 `dsh-download-router-go` → 安装**。
+在插件市场里装：**设置 → 插件 → 插件市场 → 搜索 `dsh-dl-router-go` → 安装**。
 
 这是唯一的正规入口——它走 `installGeneration`，会写进 profile 的 `.generations/desired.json`。
 
-> ⚠ 别用 `dsh plugin --profile <name> add dsh-download-router-go@x.y.z` 升级。那条路会把 generation 实体一起清空，下次启动直接进安全模式。升级只走插件市场的按钮。
+> ⚠ 别用 `dsh plugin --profile <name> add dsh-dl-router-go@x.y.z` 升级。那条路会把 generation 实体一起清空，下次启动直接进安全模式。升级只走插件市场的按钮。
 
 ## 已知边界
 

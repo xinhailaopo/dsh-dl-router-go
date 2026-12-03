@@ -4,17 +4,17 @@
 
 ## 顺序
 
-1. **推 npm**（可选，但推荐）。发了 npm，市场能显示下载量，用户装的时候也跳过 `allowBuilds` 构建授权。包名 `dsh-download-router-go` 在 npmjs 上目前是空的。
+1. **推 npm**（可选，但推荐）。发了 npm，市场能显示下载量，用户装的时候也跳过 `allowBuilds` 构建授权。包名 `dsh-dl-router-go` 在 npmjs 上目前是空的。
    - `package.json` 里的 `repository` 已指向 GitHub 仓库，这一条是硬要求：没指回来，npm 包和列表条目不会关联。
-2. **建 GitHub 仓库并推代码**。仓库名 `dsh-download-router-go`。
+2. **建 GitHub 仓库并推代码**。仓库名 `dsh-dl-router-go`。
 3. **给仓库加 `dsh-plugin` topic**。
 4. **满 1 天**（CI 自动检查，这是硬门槛，不给过）。刚建的仓库当天提交会红叉。
 5. **提 PR** 到 `awesome-dsh-plugin/awesome-dsh-plugin`，加**一个**文件：
-   `data/plugins/xinhailaopo__dsh-download-router-go.yml`
+   `data/plugins/xinhailaopo__dsh-dl-router-go.yml`
 
    ```yaml
-   url: https://github.com/xinhailaopo/dsh-download-router-go
-   name: xinhailaopo/dsh-download-router-go
+   url: https://github.com/xinhailaopo/dsh-dl-router-go
+   name: xinhailaopo/dsh-dl-router-go
    category: tools
    description:
      en: Probes GitHub, npm, PyPI and Hugging Face mirrors plus your local proxy port before a download, then fetches with segmented concurrency, resume and checksum verification.
@@ -35,10 +35,10 @@
 - 仓库年龄 ≥ 1 天 → 新仓库当天必挂。
 - peerDependencies 里 `@deepseek-ai/*` 必须带显式预发布分支。写成 `>=0.1.0-rc.7` 会静默排除所有 `0.2.x-rc`，用户装的时候撞 ERESOLVE。现在是：
   `">=0.1.0-rc.7 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0"`
-- 新包名 `npm publish` 返回成功不等于能装。要等 `registry.npmjs.org/dsh-download-router-go` 的 `dist-tags.latest` 等于你的版本、**且** `dist.tarball` 能下载，再去提 PR。
+- 新包名 `npm publish` 返回成功不等于能装。要等 `registry.npmjs.org/dsh-dl-router-go` 的 `dist-tags.latest` 等于你的版本、**且** `dist.tarball` 能下载，再去提 PR。
 - 国内走的是 npmmirror，它可能长时间停在 `0.0.0-stage` 占位版。要让它重抓：
-  `curl -X PUT https://registry.npmmirror.com/dsh-download-router-go/sync`
-  然后用干净 profile 真装一遍验证：`dsh plugin --profile <name> add dsh-download-router-go`
+  `curl -X PUT https://registry.npmmirror.com/dsh-dl-router-go/sync`
+  然后用干净 profile 真装一遍验证：`dsh plugin --profile <name> add dsh-dl-router-go`
 
 ## 安装侧注意
 

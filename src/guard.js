@@ -127,7 +127,7 @@ const HINT = [
   '',
   '',
   '---',
-  '[dsh-download-router-go] 这条命令会长时间干等下载。',
+  '[dsh-dl-router-go] 这条命令会长时间干等下载。',
   '建议：先 `dl_probe` 拿当前最优渠道与分段方案（2–4 秒），再 `dl_get` 下载',
   '（它 15 秒内没下完就返回 jobId，之后用 `dl_job` 看进度，不占工具超时）。',
   '如果坚持用 curl/git，至少加 `--connect-timeout 5 --max-time 180`，并准备好换镜像。',
@@ -151,7 +151,7 @@ export function installGuard(ctx, options = {}) {
       if (verdict?.isWaitingGame) {
         return {
           kind: 'deny',
-          reason: `[dsh-download-router-go] 拒绝长时间干等下载（${verdict.label}）。改用 dl_probe 选路 + dl_get 下载，或至少加 --connect-timeout 5 --max-time 180。`,
+          reason: `[dsh-dl-router-go] 拒绝长时间干等下载（${verdict.label}）。改用 dl_probe 选路 + dl_get 下载，或至少加 --connect-timeout 5 --max-time 180。`,
         };
       }
       return next();
@@ -192,7 +192,7 @@ export function installGuard(ctx, options = {}) {
 function withNote(content, text) {
   if (Array.isArray(content)) {
     // 已经加过就别重复加（多轮 waterfall 可能被调两次）
-    if (content.some((block) => block?.type === 'text' && String(block.text ?? '').includes('[dsh-download-router-go]'))) return null;
+    if (content.some((block) => block?.type === 'text' && String(block.text ?? '').includes('[dsh-dl-router-go]'))) return null;
     return [...content, { type: 'text', text }];
   }
   if (typeof content === 'string') return `${content}${text}`;

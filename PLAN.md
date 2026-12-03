@@ -1,4 +1,4 @@
-# dsh-download-router-go —— 下载选路与切片加速插件 · 可行性方案
+# dsh-dl-router-go —— 下载选路与切片加速插件 · 可行性方案
 
 > 版本：v0.1（研究稿，未写代码）
 > 日期：2026-11-09 23:20（Asia/Shanghai）
@@ -282,9 +282,9 @@ if (timeoutOf(d.signal, "TOOL_TIMEOUT") !== void 0) return toolTimeoutResult(tim
 ### 4.8 目录结构与安装
 
 ```
-E:\plugin\dsh-download-router-go\
+E:\plugin\dsh-dl-router-go\
 ├── package.json            # type:module, dsh.bundle.patch
-├── cordis.patch.yml        # - insert: id: dsh-download-router-go
+├── cordis.patch.yml        # - insert: id: dsh-dl-router-go
 ├── src/
 │   ├── index.js            # apply(): 注册工具 + 挂 tools/execute 中间件（带 try/catch + 5s 超时）
 │   ├── define-tool.js      # 照抄 dsh-video-watch-plus 的三跳加载（真包 → DSH_TOOLS_PATH → 兜底）
@@ -301,7 +301,7 @@ E:\plugin\dsh-download-router-go\
 ```
 
 安装（和你现有插件同一套路）：
-`profiles/web/package.json` 的 `dependencies` 加 `"dsh-download-router-go": "file:E:/plugin/dsh-download-router-go"`，`bundles` 加同名；`cordis.patch.yml` 加 insert 块；重启后跑 `dl_job doctor`。
+`profiles/web/package.json` 的 `dependencies` 加 `"dsh-dl-router-go": "file:E:/plugin/dsh-dl-router-go"`，`bundles` 加同名；`cordis.patch.yml` 加 insert 块；重启后跑 `dl_job doctor`。
 回滚：删这两行 + 删目录 + 重启。
 
 ### 4.9 依赖与体积

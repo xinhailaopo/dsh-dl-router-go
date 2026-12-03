@@ -17,7 +17,7 @@ import { bytes } from '../shared.js';
 export const spec = {
   name: 'dl_config',
   description: [
-    '读写 dsh-download-router-go 的设置：代理（中转地址）、镜像源（npm / PyPI / GitHub / HF）、下载行为。',
+    '读写 dsh-dl-router-go 的设置：代理（中转地址）、镜像源（npm / PyPI / GitHub / HF）、下载行为。',
     '',
     'action="get"：看当前生效的设置（含每块的 source: default/user）',
     'action="set"：写一块配置并立刻生效。patch 形如 {"proxy":{"mode":"manual","endpoint":"127.0.0.1:7897"}}',

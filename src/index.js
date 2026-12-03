@@ -23,7 +23,7 @@ import { applyConfig, bindConfigEditor } from './config.js';
 import { registerRoutes } from './routes.js';
 import { describeError, wireServices } from './shared.js';
 
-export const name = 'dsh-download-router-go';
+export const name = 'dsh-dl-router-go';
 
 // 只有 tools 是硬依赖：没有它这个插件没有任何意义。
 export const inject = ['tools'];
@@ -45,7 +45,7 @@ export async function apply(ctx, config = {}) {
     const disposeWired = wireServices(ctx);
     if (typeof disposeWired === 'function') disposers.push(disposeWired);
   } catch (error) {
-    ctx.logger?.warn?.(`[dsh-download-router-go] 服务接线失败：${describeError(error)}`);
+    ctx.logger?.warn?.(`[dsh-dl-router-go] 服务接线失败：${describeError(error)}`);
   }
 
   // 配置先落地：后面所有模块（channels / transport / get）都要问它要"此刻生效的源"。
@@ -58,7 +58,7 @@ export async function apply(ctx, config = {}) {
     const disposeEditor = bindConfigEditor(ctx);
     if (typeof disposeEditor === 'function') disposers.push(disposeEditor);
   } catch (error) {
-    ctx.logger?.error?.(`[dsh-download-router-go] 配置解析失败，退回默认值：${describeError(error)}`);
+    ctx.logger?.error?.(`[dsh-dl-router-go] 配置解析失败，退回默认值：${describeError(error)}`);
   }
 
   const registerAll = async () => {
@@ -85,17 +85,17 @@ export async function apply(ctx, config = {}) {
       if (typeof disposeRoutes === 'function') disposers.push(disposeRoutes);
     } catch (error) {
       // 路由注册失败不影响工具：浮窗不可用，但下载照常
-      ctx.logger?.warn?.(`[dsh-download-router-go] 路由注册失败：${describeError(error)}`);
+      ctx.logger?.warn?.(`[dsh-dl-router-go] 路由注册失败：${describeError(error)}`);
     }
 
-    ctx.logger?.info?.(`[dsh-download-router-go] 已注册 ${definitions.length} 个工具，拦截器模式=${guardMode}`);
+    ctx.logger?.info?.(`[dsh-dl-router-go] 已注册 ${definitions.length} 个工具，拦截器模式=${guardMode}`);
   };
 
   try {
     await withTimeout(registerAll(), 15_000, '注册工具');
   } catch (error) {
     // 记日志但**不抛** —— 插件起不来不该带走整个应用
-    ctx.logger?.error?.(`[dsh-download-router-go] 注册失败：${describeError(error)}`);
+    ctx.logger?.error?.(`[dsh-dl-router-go] 注册失败：${describeError(error)}`);
   }
 
   return () => {

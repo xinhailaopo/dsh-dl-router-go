@@ -1,5 +1,5 @@
 /**
- * dsh-download-router-go — 浏览器半边（DSH web client）。
+ * dsh-dl-router-go — 浏览器半边（DSH web client）。
  *
  * ## 这个文件里有什么
  *
@@ -11,7 +11,7 @@
  * 我们是**静态 client 半边**（`window.__ModuleLoader__.load({factory(require)})`）。
  * `host.call` 只存在于 `cordis_run` 生成的**动态半边**；静态半边能用的只有
  * `fetch`。所以所有数据都走 Host 侧 `src/routes.js` 注册的
- * `/dsh-download-router-go/api/v1/*`。
+ * `/dsh-dl-router-go/api/v1/*`。
  *
  * ## 必须守的约定（dsh-client-modules）
  *
@@ -21,14 +21,14 @@
  *   - 卸载时把所有副作用（样式、定时器、订阅）收干净。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-download-router-go',
+  id: 'dsh-dl-router-go',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
 
     const LOCALE_NS = 'downloadRouter';
     /** Host 侧路由前缀（与 src/routes.js 的 PREFIX 一致）。 */
-    const API = '/dsh-download-router-go/api/v1';
+    const API = '/dsh-dl-router-go/api/v1';
 
     /* ------------------------------------------------------------ 文案 */
 
@@ -1217,16 +1217,16 @@ window.__ModuleLoader__.load({
 
       apply(ctx) {
         // 1. 文案：注册成宿主 locale 的一个命名空间，随语言切换
-        ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en }), 'dsh-download-router-go: dictionaries');
+        ctx.effect(() => ctx.locale.register(LOCALE_NS, { zh, en }), 'dsh-dl-router-go: dictionaries');
 
         // 2. 样式：插一个带 data-plugin 标记的 <style>，卸载时移除
         ctx.effect(() => {
           const style = document.createElement('style');
-          style.setAttribute('data-plugin', 'dsh-download-router-go');
+          style.setAttribute('data-plugin', 'dsh-dl-router-go');
           style.textContent = CSS;
           document.head.appendChild(style);
           return () => style.remove();
-        }, 'dsh-download-router-go: styles');
+        }, 'dsh-dl-router-go: styles');
 
         // 3. 设置页「下载与网络」
         ctx.slots.inject('settings.section', () => ctx.slots.register(

@@ -33,7 +33,7 @@ import {
 } from './shared.js';
 
 // 带插件名前缀，避免与别的插件的 /api/v1 撞车
-const PREFIX = '/dsh-download-router-go/api/v1';
+const PREFIX = '/dsh-dl-router-go/api/v1';
 const MAX_BODY = 64 * 1024;
 
 /* ------------------------------------------------------------------ 基础 */
@@ -317,13 +317,13 @@ export function registerRoutes(ctx) {
       ctx?.inject?.(['webServer'], (hostCtx) => {
         const server = hostCtx?.webServer;
         if (!server || typeof server.register !== 'function') {
-          ctx?.logger?.warn?.('[dsh-download-router-go] 拿到 webServer 但它没有 register()');
+          ctx?.logger?.warn?.('[dsh-dl-router-go] 拿到 webServer 但它没有 register()');
           return;
         }
         mountAll(server);
       });
     } catch (error) {
-      ctx?.logger?.warn?.(`[dsh-download-router-go] 接不上 webServer，设置页与浮窗不可用：${describeError(error)}`);
+      ctx?.logger?.warn?.(`[dsh-dl-router-go] 接不上 webServer，设置页与浮窗不可用：${describeError(error)}`);
     }
   };
 
@@ -661,7 +661,7 @@ export function registerRoutes(ctx) {
     }
   });
 
-    ctx?.logger?.info?.(`[dsh-download-router-go] 已挂载 ${disposers.length} 条数据路由（${PREFIX}）`);
+    ctx?.logger?.info?.(`[dsh-dl-router-go] 已挂载 ${disposers.length} 条数据路由（${PREFIX}）`);
   };            // ← mountAll 结束
 
   wire();

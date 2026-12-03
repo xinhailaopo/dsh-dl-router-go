@@ -1,4 +1,4 @@
-# dsh-download-router-go v2 方案：设置页调控面板 + 手动镜像源 + 下载进度浮窗
+# dsh-dl-router-go v2 方案：设置页调控面板 + 手动镜像源 + 下载进度浮窗
 
 > 状态：**方案，未实施**
 > 前置：M1–M3 已上线跑通，M4 打磨完成；子代理三轮验收（Round 3）**PASS**，9 条缺陷全修好。
@@ -267,8 +267,8 @@ DSH 的 client 半边分两种：
 
 ```yaml
 - insert:
-    - id: dsh-download-router-go
-      name: dsh-download-router-go
+    - id: dsh-dl-router-go
+      name: dsh-dl-router-go
       config:
         proxy:    { mode: auto, endpoint: null, proto: http-connect }
         mirrors:
@@ -289,7 +289,7 @@ agent 工具  ─┘                                                      ─→
 ```
 
 - Host 侧 Config 用 `@deepseek-ai/schemastery`，字段标 `.volatile()`（"该字段由设置文档投影"），读时 `readField(v) = v && typeof v.get === 'function' ? v.get() : v`。
-- 写入用 `ctx.inject(['configEditor'], c => c.configEditor.edit(entry, prev => ({...prev, field: v})))`，`entry = editor.entries().find(r => r === own) ?? editor.entries().find(r => r.options?.name === 'dsh-download-router-go')`。
+- 写入用 `ctx.inject(['configEditor'], c => c.configEditor.edit(entry, prev => ({...prev, field: v})))`，`entry = editor.entries().find(r => r === own) ?? editor.entries().find(r => r.options?.name === 'dsh-dl-router-go')`。
 - **`configForms` 不在 Client Service catalog 里**（是动态服务），所以**不能写进 `inject` 数组**，必须 `ctx.inject(['configForms'], …)` 惰性注入；注入不到就整页不渲染（DSH 0.1.x 上等于没有这页），而不是渲染一个存不住的表单。
 
 **兼容性**：`config` 整个字段缺席时表示"全用内置默认 + 自动发现"，与现在的行为完全一致——老用户升级不会看到任何变化。
@@ -300,7 +300,7 @@ agent 工具  ─┘                                                      ─→
 
 ### 6.1 client 半边（插件第一次有前端）
 ```
-dsh-download-router-go/
+dsh-dl-router-go/
   client/
     client.js          ← window.__ModuleLoader__.load({...})，照抄 dshmarket/client/client.js 的骨架
     settings.js        ← 设置页组件（四分区 + 表格 + 历史表）
@@ -344,7 +344,7 @@ const downloadStore = {
 
 设置页的按钮与浮窗的轮询都需要"点了就等 1–3 秒拿结果"，不该走工具调用（那要开一轮 agent，还占上下文）。
 
-用 `webServer.register({ kind:'exact', path:'/dsh-download-router-go/api/v1/…', handler })`，照抄 `dshmarket/lib/routes.js:1366` 起的写法。路由清单：
+用 `webServer.register({ kind:'exact', path:'/dsh-dl-router-go/api/v1/…', handler })`，照抄 `dshmarket/lib/routes.js:1366` 起的写法。路由清单：
 
 | 方法 | 路径 | 用途 | 超时 |
 |---|---|---|---|

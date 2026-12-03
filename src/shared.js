@@ -79,7 +79,7 @@ export function dshHome() {
 
 /** 我们自己的状态目录（健康库、doctor 缓存）。 */
 export function stateDir() {
-  return join(dshHome(), 'storages', 'download-router-go');
+  return join(dshHome(), 'storages', 'dl-router-go');
 }
 
 /**
