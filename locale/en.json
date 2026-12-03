@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Downloads & network",
+    "description": "Ranks download routes by measuring them now: probes GitHub, npm, PyPI and Hugging Face mirrors plus your local proxy port, then downloads with segmented concurrency, resume and checksum verification. Adds dl_probe / dl_doctor / dl_get / dl_job / dl_config, a settings page under Downloads & network, and a status icon in the composer. It makes network requests to the mirrors it probes and to whatever URL you download, reads your ~/.npmrc and pip config to report which registry is in effect, and never changes them. With the plugin disabled those five tools and both UI surfaces are gone; files already downloaded are kept."
+  }
+}
