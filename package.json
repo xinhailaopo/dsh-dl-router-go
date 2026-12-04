@@ -1,6 +1,6 @@
 {
   "name": "@xinhailaopo/dsh-dl-router-go",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "DSH plugin: 下载选路与切片加速 —— 下载前先并发实测各渠道（GitHub 官方 / 国内镜像 / 中转 / 本机代理口）真实速度，给出排名与分段方案；顺带把 npm/pip/git 的镜像源与超时一次性给对。",
   "type": "module",
   "main": "src/index.js",

@@ -21,7 +21,7 @@
  *   - 卸载时把所有副作用（样式、定时器、订阅）收干净。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-dl-router-go',
+  id: '@xinhailaopo/dsh-dl-router-go',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
